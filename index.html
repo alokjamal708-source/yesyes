@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu, Sayang 💗</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Trebuchet MS",Arial,sans-serif;
+    background:linear-gradient(135deg,#ffd9e8,#fff1f7,#ffe4ef);
+    color:#5d3a49;
+    overflow:hidden;
+}
+.page{
+    display:none;
+    width:min(92%,520px);
+    min-height:620px;
+    margin:auto;
+    padding:28px 24px;
+    text-align:center;
+    position:relative;
+    background:rgba(255,255,255,.88);
+    border:3px solid #ffd0df;
+    border-radius:35px;
+    box-shadow:0 20px 60px rgba(190,90,130,.2);
+    animation:slide .55s ease;
+}
+.page.active{display:block}
+.wrapper{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+h1{
+    color:#ed5b86;
+    margin:10px 0;
+    font-size:34px;
+}
+p{font-size:17px;line-height:1.75}
+.small{font-size:14px;color:#9d7281}
+button{
+    border:0;
+    padding:14px 24px;
+    border-radius:999px;
+    background:#f45f8d;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(244,95,141,.25);
+    transition:.2s;
+}
+button:hover{transform:translateY(-3px) scale(1.03)}
+button:active{transform:scale(.97)}
+.back{background:#f3b4c8;color:#6b4050}
+.progress{display:flex;justify-content:center;gap:7px;margin:4px 0 18px}
+.dot{width:9px;height:9px;border-radius:50%;background:#f8ccd9}
+.dot.on{background:#ef5a86}
+
+/* Cute animated "GIF-like" characters */
+.character{
+    width:190px;height:190px;
+    margin:12px auto 18px;
+    position:relative;
+    animation:bounce 1.8s infinite ease-in-out;
+}
+.bunny{
+    width:150px;height:130px;
+    background:#fffafc;
+    border:4px solid #f3c6d5;
+    border-radius:48% 48% 44% 44%;
+    position:absolute;bottom:5px;left:20px;
+    box-shadow:0 8px 0 #f7dce5;
+}
+.ear{
+    width:48px;height:100px;
+    background:#fffafc;
+    border:4px solid #f3c6d5;
+    border-radius:50%;
+    position:absolute;top:-70px;
+}
+.ear:after{
+    content:"";
+    position:absolute;
+    width:22px;height:70px;
+    background:#ffc9dc;
+    border-radius:50%;
+    left:9px;top:10px;
+}
+.ear.left{left:18px;transform:rotate(-10deg)}
+.ear.right{right:18px;transform:rotate(10deg)}
+.eye{
+    width:13px;height:18px;background:#49333c;border-radius:50%;
+    position:absolute;top:48px;
+}
+.eye.l{left:43px}.eye.r{right:43px}
+.nose{
+    width:12px;height:9px;background:#ee7c9d;
+    border-radius:50%;position:absolute;top:72px;left:69px;
+}
+.cheek{
+    width:25px;height:13px;background:#ffc8d8;border-radius:50%;
+    position:absolute;top:73px;
+}
+.cheek.l{left:18px}.cheek.r{right:18px}
+.mouth{
+    position:absolute;top:82px;left:66px;
+    width:18px;height:10px;border-bottom:3px solid #704353;
+    border-radius:50%;
+}
+.heart-float{
+    position:absolute;font-size:24px;
+    animation:float 2.4s infinite ease-in-out;
+}
+.h1{left:5px;top:40px}.h2{right:0;top:20px;animation-delay:.7s}
+.h3{right:10px;bottom:25px;animation-delay:1.2s}
+
+.medicine{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin:22px 0;
+}
+.tip{
+    background:#fff4f8;
+    border:2px solid #ffd7e4;
+    border-radius:20px;
+    padding:15px 8px;
+    font-size:14px;
+}
+.tip b{display:block;font-size:28px;margin-bottom:5px}
+
+.final{
+    font-size:25px;
+    color:#ef5685;
+    font-weight:bold;
+    margin:25px 0;
+    animation:pulse 1.4s infinite;
+}
+.secret{
+    display:none;
+    margin-top:18px;
+    background:#fff1f6;
+    border-radius:20px;
+    padding:15px;
+    animation:pop .4s ease;
+}
+.hearts{
+    position:fixed;inset:0;pointer-events:none;z-index:-1;
+}
+.heart{
+    position:absolute;
+    bottom:-40px;
+    animation:rise linear infinite;
+    opacity:.7;
+}
+@keyframes rise{
+    to{transform:translateY(-115vh) rotate(25deg);opacity:0}
+}
+@keyframes bounce{
+    0%,100%{transform:translateY(0) rotate(-2deg)}
+    50%{transform:translateY(-10px) rotate(2deg)}
+}
+@keyframes float{
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-12px) scale(1.15)}
+}
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.08)}
+}
+@keyframes slide{
+    from{opacity:0;transform:translateX(35px) scale(.98)}
+    to{opacity:1;transform:translateX(0) scale(1)}
+}
+@keyframes pop{
+    from{opacity:0;transform:scale(.8)}
+    to{opacity:1;transform:scale(1)}
+}
+@media(max-width:500px){
+    .page{min-height:590px;padding:24px 18px}
+    h1{font-size:28px}
+    .character{transform:scale(.9)}
+}
+
+.memory-box,.mood-box,.letter-box{
+    background:#fff4f8;
+    border:2px solid #ffd7e4;
+    border-radius:24px;
+    padding:18px;
+    margin:18px 0;
+}
+.memory-box{
+    font-size:15px;
+    line-height:1.7;
+}
+.mood-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin:14px 0;
+}
+.mood-buttons button{
+    padding:10px 14px;
+    background:#fff;
+    color:#e85c87;
+    border:2px solid #ffd0df;
+    box-shadow:none;
+}
+.quote{
+    font-size:18px;
+    font-weight:bold;
+    color:#e95784;
+    min-height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.stars{font-size:28px;letter-spacing:5px}
+
+
+/* ===== RESPONSIVE MOBILE + LAPTOP ===== */
+html {
+    min-width: 320px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.wrapper {
+    min-height: 100svh;
+    width: 100%;
+    padding: clamp(14px, 3vw, 30px);
+}
+
+.page {
+    width: min(100%, 560px);
+    min-height: auto;
+    max-height: calc(100svh - 28px);
+    overflow-y: auto;
+    padding: clamp(22px, 4vw, 36px) clamp(16px, 4vw, 30px);
+    scrollbar-width: thin;
+}
+
+.page::-webkit-scrollbar {
+    width: 5px;
+}
+.page::-webkit-scrollbar-thumb {
+    background: #f4bfd1;
+    border-radius: 20px;
+}
+
+.character {
+    width: clamp(145px, 32vw, 190px);
+    height: clamp(145px, 32vw, 190px);
+    margin: 4px auto 12px;
+}
+
+.bunny {
+    width: clamp(125px, 27vw, 150px);
+    height: clamp(110px, 24vw, 130px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ear {
+    width: clamp(40px, 9vw, 48px);
+    height: clamp(82px, 18vw, 100px);
+}
+
+.ear.left { left: 12px; }
+.ear.right { right: 12px; }
+
+h1 {
+    font-size: clamp(25px, 6vw, 34px);
+    line-height: 1.2;
+}
+
+p {
+    font-size: clamp(15px, 3.8vw, 17px);
+    line-height: 1.65;
+}
+
+button {
+    min-height: 46px;
+    max-width: 100%;
+    padding: 12px 19px;
+    font-size: clamp(14px, 3.8vw, 16px);
+    margin: 6px 3px;
+}
+
+.medicine {
+    gap: 8px;
+}
+
+.tip {
+    padding: 12px 6px;
+    font-size: clamp(12px, 3.4vw, 14px);
+}
+
+.tip b {
+    font-size: clamp(23px, 7vw, 28px);
+}
+
+.mood-buttons button {
+    flex: 1 1 42%;
+    min-width: 125px;
+}
+
+.heart-float {
+    font-size: clamp(19px, 6vw, 24px);
+}
+
+@media (max-width: 600px) {
+    .wrapper {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .page {
+        width: 100%;
+        max-height: calc(100svh - 20px);
+        border-radius: 25px;
+        border-width: 2px;
+    }
+
+    .progress {
+        margin-bottom: 10px;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .memory-box,
+    .mood-box,
+    .letter-box {
+        padding: 14px;
+        margin: 13px 0;
+    }
+
+    .medicine {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .secret {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .page {
+        padding: 18px 13px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .mood-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mood-buttons button {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .medicine {
+        gap: 6px;
+    }
+
+    .tip {
+        min-height: 78px;
+    }
+}
+
+@media (min-width: 900px) {
+    .page {
+        width: min(560px, 72vw);
+        padding: 32px;
+    }
+}
+
+/* Reduce motion for users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="hearts">
+    <span class="heart" style="left:5%;animation-duration:7s;animation-delay:0s">💗</span>
+    <span class="heart" style="left:18%;animation-duration:9s;animation-delay:2s">💕</span>
+    <span class="heart" style="left:36%;animation-duration:8s;animation-delay:1s">💖</span>
+    <span class="heart" style="left:58%;animation-duration:10s;animation-delay:3s">💗</span>
+    <span class="heart" style="left:78%;animation-duration:7s;animation-delay:1s">💞</span>
+    <span class="heart" style="left:92%;animation-duration:9s;animation-delay:4s">❤️</span>
+</div>
+
+<div class="wrapper">
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+    <div class="progress"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+
+    <div class="character">
+        <span class="heart-float h1">💗</span>
+        <span class="heart-float h2">✨</span>
+        <span class="heart-float h3">💕</span>
+        <div class="bunny">
+            <div class="ear left"></div><div class="ear right"></div>
+            <div class="eye l"></div><div class="eye r"></div>
+            <div class="cheek l"></div><div class="cheek r"></div>
+            <div class="nose"></div><div class="mouth"></div>
+        </div>
+    </div>
+
+    <h1>Haiii, Sayang! 🥺💗</h1>
+    <p>Aku inget kamu lagi sakit...</p>
+    <p>Jadi aku bikin website kecil ini khusus buat kamu, supaya kamu punya alasan kecil buat senyum hari ini. 🐰✨</p>
+
+    <button onclick="go(2)">Buka pesan 💌 →</button>
+    <p class="small">Ada kejutan kecil di setiap halaman 👀</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+    <div class="progress"><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+
+    <div class="character">
+        <span class="heart-float h1">💊</span>
+        <span class="heart-float h2">✨</span>
+        <div class="bunny">
+            <div class="ear left"></div><div class="ear right"></div>
+            <div class="eye l"></div><div class="eye r"></div>
+            <div class="cheek l"></div><div class="cheek r"></div>
+            <div class="nose"></div><div class="mouth"></div>
+        </div>
+    </div>
+
+    <h1>Jangan lupa yaa! 🥺</h1>
+
+    <div class="medicine">
+        <div class="tip"><b>💊</b>Minum obat</div>
+        <div class="tip"><b>🍲</b>Makan teratur</div>
+        <div class="tip"><b>💧</b>Minum air</div>
+        <div class="tip"><b>😴</b>Istirahat</div>
+    </div>
+
+    <p>Kalau badanmu capek, jangan dipaksa ya. Yang penting sekarang kamu istirahat dan fokus sembuh. ❤️</p>
+
+    <button class="back" onclick="go(1)">← Kembali</button>
+    <button onclick="go(3)">Lanjut 💕 →</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+    <div class="progress"><i class="dot"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+
+    <div class="character">
+        <span class="heart-float h1">🥺</span>
+        <span class="heart-float h2">💗</span>
+        <span class="heart-float h3">✨</span>
+        <div class="bunny">
+            <div class="ear left"></div><div class="ear right"></div>
+            <div class="eye l"></div><div class="eye r"></div>
+            <div class="cheek l"></div><div class="cheek r"></div>
+            <div class="nose"></div><div class="mouth"></div>
+        </div>
+    </div>
+
+    <h1>Kalau lagi lemes... 🥺</h1>
+
+    <p>
+        Ingat ya, kamu nggak sendirian.
+        Walaupun aku nggak bisa nemenin kamu setiap detik,
+        aku tetap kepikiran kamu dan pengen kamu cepat sehat.
+    </p>
+
+    <p><b>Jadi jangan lupa senyum sedikit hari ini ya. 🐰💗</b></p>
+
+    <button class="back" onclick="go(2)">← Kembali</button>
+    <button onclick="go(4)">Pesan terakhir 💌 →</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+    <div class="progress"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+
+    <div class="character">
+        <span class="heart-float h1">💖</span>
+        <span class="heart-float h2">💗</span>
+        <span class="heart-float h3">💕</span>
+        <div class="bunny">
+            <div class="ear left"></div><div class="ear right"></div>
+            <div class="eye l"></div><div class="eye r"></div>
+            <div class="cheek l"></div><div class="cheek r"></div>
+            <div class="nose"></div><div class="mouth"></div>
+        </div>
+    </div>
+
+    <h1>Cepat sembuh yaa, Sayang! 💗</h1>
+
+    <p>
+        Aku pengen kamu selalu sehat,
+        selalu bahagia, dan selalu punya alasan buat tersenyum.
+    </p>
+
+    <div class="final">Aku sayang kamu bangettt! 🥰❤️</div>
+
+    <button onclick="showSecret()">Klik ini kalo kamu kangen aku 💌</button>
+
+    <div class="secret" id="secret">
+        Hehehe ketahuan 😆💗<br>
+        Sini, peluk virtual dulu! 🫂<br><br>
+        <b>🤗🤗🤗</b>
+    </div>
+
+    <br><br>
+    <button class="back" onclick="go(1)">↻ Mulai dari awal</button>
+    <button onclick="go(5)">Masih ada kejutan 😆 →</button>
+</section>
+
+</div>
+
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+    <div class="progress"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i></div>
+
+    <div class="character">
+        <span class="heart-float h1">🍓</span>
+        <span class="heart-float h2">✨</span>
+        <span class="heart-float h3">💗</span>
+        <div class="bunny">
+            <div class="ear left"></div><div class="ear right"></div>
+            <div class="eye l"></div><div class="eye r"></div>
+            <div class="cheek l"></div><div class="cheek r"></div>
+            <div class="nose"></div><div class="mouth"></div>
+        </div>
+    </div>
+
+    <h1>Hari ini kamu butuh apa? 🥺</h1>
+    <p>Pilih mood kamu, nanti aku kasih pesan kecil. 💕</p>
+
+    <div class="mood-buttons">
+        <button onclick="mood('capek')">🥺 Capek</button>
+        <button onclick="mood('sedih')">😢 Sedih</button>
+        <button onclick="mood('bosan')">🥱 Bosan</button>
+        <button onclick="mood('senang')">🥰 Lumayan</button>
+    </div>
+
+    <div class="mood-box">
+        <div class="quote" id="moodText">
+            Pilih salah satu dulu yaa 💗
+        </div>
+    </div>
+
+    <div class="memory-box">
+        ⭐ <b>Target hari ini:</b><br>
+        Sembuh sedikit demi sedikit. Tidak perlu buru-buru.
+        Yang penting kamu udah berusaha jaga diri. 🌷
+    </div>
+
+    <button class="back" onclick="go(4)">← Kembali</button>
+    <button onclick="go(6)">Ada satu surat lagi 💌 →</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6">
+    <div class="progress"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot on"></i></div>
+
+    <div class="character">
+        <span class="heart-float h1">💌</span>
+        <span class="heart-float h2">💖</span>
+        <span class="heart-float h3">✨</span>
+        <div class="bunny">
+            <div class="ear left"></div><div class="ear right"></div>
+            <div class="eye l"></div><div class="eye r"></div>
+            <div class="cheek l"></div><div class="cheek r"></div>
+            <div class="nose"></div><div class="mouth"></div>
+        </div>
+    </div>
+
+    <h1>Surat kecil buat kamu 💌</h1>
+
+    <div class="letter-box">
+        <p>
+            Sayang,
+        </p>
+        <p>
+            Kalau hari ini terasa berat, engga apa untuk
+            beristirahat. Kamu engga harus selalu kuat.
+            Pelan-pelan aja sampai badanmu kembali enak. 🌷
+        </p>
+        <p>
+            Aku cuma ingin kamu tahu kalau kamu itu berharga,
+            disayang, dan selalu punya seseorang yang ingin
+            melihat kamu baik-baik saja. ❤️
+        </p>
+        <p>
+            Jadi tugasmu sekarang cuma satu:
+            <b>sembuh dan jangan lupa senyum.</b> 🥺💗
+        </p>
+    </div>
+
+    <div class="stars">⭐ ⭐ ⭐</div>
+    <p><b>Semoga besok kamu bangun dengan badan yang jauh lebih baik.</b></p>
+
+    <button onclick="showSecret()">Buka pelukan virtual 🫂</button>
+    <div class="secret" id="hugSecret">
+        🫂💗🫂<br>
+        <b>Peluk erat dari jauh!</b><br>
+        Jangan dilepas dulu yaa 😭💕
+    </div>
+
+    <br><br>
+    <button class="back" onclick="go(5)">← Kembali</button>
+    <button onclick="go(1)">❤️ Dari awal lagi</button>
+</section>
+
+<script>
+function go(number){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById("p"+number).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showSecret(){
+    const secret = document.getElementById("secret");
+    if(secret) secret.style.display="block";
+
+    const hug = document.getElementById("hugSecret");
+    if(hug) hug.style.display="block";
+}
+
+function mood(type){
+    const messages = {
+        capek: "Kalau capek, istirahat dulu. Dunia bisa menunggu, kesehatan kamu lebih penting. 🫂💗",
+        sedih: "Sini sini... jangan sedih sendirian. Aku kirim peluk virtual paling besar! 🫂💕",
+        bosan: "Kalau bosan, lihat kelinci imut di website ini lagi. Dia juga nemenin kamu! 🐰✨",
+        senang: "Nahh, pertahankan senyumnya! Aku ikut senang kalau kamu mulai merasa lebih baik. 🥰💗"
+    };
+    document.getElementById("moodText").textContent = messages[type];
+}
+</script>
+</body>
+</html>
